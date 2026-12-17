@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../../app';
+
+/* Токены из макета Figma «ДевМитап» */
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    --color-ink: #0F172A;          /* основной текст */
+    --color-muted: #64748B;        /* второстепенный текст */
+    --color-line: #E2E8F0;         /* границы карточек */
+    --color-canvas: #F8FAFC;       /* фон страниц */
+    --color-mist: #EEF2F7;         /* фон «шапок» страниц и секции спикеров */
+
+    --color-night: #0B1220;        /* шапка, hero, подвал */
+    --color-night-2: #111A2E;      /* карточки на тёмном */
+    --color-night-line: #1E293B;   /* границы на тёмном */
+
+    --color-brand: #2563EB;        /* основная кнопка */
+    --color-brand-hover: #1D4ED8;
+    --color-brand-soft: #EFF6FF;   /* активное «В избранном», инфоблоки */
+    --color-brand-sky: #60A5FA;    /* «Весна», акценты на тёмном */
+
+    --color-success: #16A34A;
+    --color-success-soft: #ECFDF5;
+
+    --radius-card: 16px;
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--color-canvas);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+/* ---- Повторяющиеся элементы макета --------------------------------------- */
+
+@utility container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1292px;
+    padding-inline: 1rem;
+
+    @media (width >= 40rem) {
+        padding-inline: 1.5rem;
+    }
+}
+
+@utility eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.12em] text-brand;
+}
+
+@utility h-display {
+    @apply text-[40px] leading-[1.05] font-normal tracking-[-0.02em] sm:text-[56px];
+}
+
+@utility h-section {
+    @apply text-[28px] leading-[1.15] font-normal tracking-[-0.01em] sm:text-[36px];
+}
+
+@utility card {
+    @apply rounded-[16px] border border-line bg-white shadow-[var(--shadow-card)];
+}
+
+@utility btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-[10px] px-6 text-[14px] font-semibold whitespace-nowrap transition
+        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
+        disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility btn-primary {
+    @apply btn bg-brand text-white hover:bg-brand-hover active:bg-[#1E40AF];
+}
+
+@utility btn-light {
+    @apply btn bg-white text-ink hover:bg-slate-100 active:bg-slate-200;
+}
+
+@utility btn-outline {
+    @apply btn border border-line bg-white text-ink hover:border-slate-300 hover:bg-slate-50 active:bg-slate-100;
+}
+
+@utility chip {
+    @apply inline-flex h-9 cursor-pointer items-center rounded-[8px] px-3.5 text-[12px] font-semibold transition hover:brightness-95
+        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+}
+
+@utility chip-active {
+    @apply bg-ink! text-white! hover:brightness-100;
+}
+
+@utility badge {
+    @apply inline-flex h-6 items-center rounded-[6px] px-2 text-[11px] font-semibold whitespace-nowrap;
+}
+
+@utility field-label {
+    @apply mb-2 block text-[13px] font-semibold text-ink;
+}
+
+@utility field {
+    @apply block h-12 w-full rounded-[10px] border border-line bg-white px-4 text-[14px] text-ink placeholder:text-slate-400 transition
+        hover:border-slate-300 focus:border-brand focus:ring-4 focus:ring-brand/15 focus:outline-none
+        disabled:bg-slate-50 disabled:text-muted;
+}
+
+@utility field-error {
+    @apply mt-1.5 text-[12px] text-red-600;
+}
+
+@utility link-arrow {
+    @apply inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand transition-all hover:gap-2.5;
+}
