@@ -27,6 +27,6 @@
     </button>
 
     <p class="mt-6 text-center text-[12px] text-muted">
-        Организатор или спикер? <a href="{{ url('/admin/login') }}" class="font-semibold text-brand hover:underline">Вход в панель управления</a>
+        Организатор или спикер? Войдите через эту форму, панель управления откроется сама
     </p>
 </form>

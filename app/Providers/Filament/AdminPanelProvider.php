@@ -2,7 +2,6 @@
 
 namespace App\Providers\Filament;
 
-use App\Filament\Pages\Auth\Register;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -11,7 +10,6 @@ use Filament\Navigation\NavigationGroup;
 use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Colors\Color;
 use Filament\Widgets;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -20,6 +18,14 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
+/**
+ * Панель администратора на стоковом Filament: без темы, своих цветов и шрифтов.
+ *
+ * Своих страниц входа и регистрации у панели нет: используется вход сайта (/login)
+ * и регистрация сайта (/register) с тем же guard «web» и моделью App\Models\User.
+ * Гость, открывший /admin, перенаправляется на route('login') и после входа
+ * возвращается в панель. Доступ проверяет User::canAccessPanel() (админ или спикер).
+ */
 class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
@@ -28,18 +34,8 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->login()
-            // регистрация в админке — только по коду приглашения (роль admin или speaker)
-            ->registration(Register::class)
+            ->authGuard('web')
             ->profile()
-            ->brandName('ДевМитап · Админка')
-            ->favicon(asset('favicon.svg'))
-            ->colors([
-                'primary' => Color::hex('#2563EB'),
-                'gray' => Color::Slate,
-            ])
-            ->font('Inter')
-            ->sidebarCollapsibleOnDesktop()
             ->navigationGroups([
                 NavigationGroup::make('Мероприятия'),
                 NavigationGroup::make('Участники'),

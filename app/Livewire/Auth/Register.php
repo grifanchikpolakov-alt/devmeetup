@@ -12,7 +12,7 @@ use Livewire\Component;
 
 /**
  * Регистрация участника на публичном сайте.
- * Администраторы и спикеры регистрируются в Filament (/admin/register) по коду приглашения.
+ * Администраторы и спикеры регистрируются здесь же, указав код приглашения.
  */
 class Register extends Component
 {
@@ -26,20 +26,30 @@ class Register extends Component
 
     public bool $consent = false;
 
+    /** Необязательный код приглашения: даёт роль администратора или спикера. */
+    public string $invite_code = '';
+
     public function register(): void
     {
         $this->email = mb_strtolower(trim($this->email));
 
         $request = new RegisterUserRequest;
-        $data = $this->validate($request->rules(), $request->messages(), $request->attributes());
+        $rules = $request->rules() + [
+            'invite_code' => ['nullable', 'string', function (string $attribute, mixed $value, \Closure $fail) {
+                if (filled($value) && ! UserRole::fromInviteCode((string) $value)) {
+                    $fail('Неверный код приглашения.');
+                }
+            }],
+        ];
+        $data = $this->validate($rules, $request->messages(), $request->attributes() + ['invite_code' => 'код приглашения']);
 
         $user = new User([
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => $data['password'],
         ]);
-        // роль задаётся явно, а не из пользовательского ввода
-        $user->role = UserRole::Participant;
+        // роль задаётся явно: участник, либо роль по коду приглашения от организатора
+        $user->role = UserRole::fromInviteCode($data['invite_code'] ?? null) ?? UserRole::Participant;
         $user->save();
 
         event(new Registered($user));
@@ -47,7 +57,10 @@ class Register extends Component
         Auth::login($user);
         session()->regenerate();
 
-        $this->redirectIntended(route('account'), navigate: false);
+        $this->redirectIntended(
+            $user->role === UserRole::Participant ? route('account') : url('/admin'),
+            navigate: false,
+        );
     }
 
     public function render(): View

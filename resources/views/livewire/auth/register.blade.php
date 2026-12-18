@@ -29,6 +29,13 @@
         <p class="-mt-2 text-[11px] text-muted">Не короче 8 символов, буквы и цифры.</p>
 
         <div>
+            <label for="invite_code" class="field-label">Код приглашения <span class="font-normal text-muted">(необязательно)</span></label>
+            <input id="invite_code" type="password" wire:model="invite_code" class="field" autocomplete="off">
+            <p class="mt-1 text-[11px] text-muted">Только для организаторов и спикеров: код выдаёт организатор.</p>
+            @error('invite_code') <p class="field-error">{{ $message }}</p> @enderror
+        </div>
+
+        <div>
             <label class="flex cursor-pointer items-start gap-3 text-[12px] leading-[1.5] text-muted">
                 <input type="checkbox" wire:model="consent" class="mt-0.5 size-4 shrink-0 rounded border-line accent-brand">
                 <span>Я согласен на обработку персональных данных и принимаю <a href="{{ route('rules') }}" class="text-brand hover:underline" target="_blank">правила участия</a></span>

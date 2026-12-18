@@ -42,7 +42,12 @@ class Login extends Component
         RateLimiter::clear($key);
         session()->regenerate();
 
-        $this->redirectIntended(route('account'), navigate: false);
+        // администратор и спикер по умолчанию попадают в панель, участник — в личный кабинет
+        $home = Auth::user()->canAccessPanel(\Filament\Facades\Filament::getPanel('admin'))
+            ? url('/admin')
+            : route('account');
+
+        $this->redirectIntended($home, navigate: false);
     }
 
     public function render(): View
